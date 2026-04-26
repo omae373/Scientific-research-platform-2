@@ -1,0 +1,260 @@
+/* =========================================================================
+ * Extra CSS for v2 features
+ * =======================================================================*/
+
+/* Clickable references styling */
+.ref-link,
+.prose a[href^="http"] {
+  color: #1d4ed8 !important;
+  text-decoration: underline !important;
+  text-decoration-color: rgba(29, 78, 216, 0.45) !important;
+  font-weight: 600;
+  word-break: break-all;
+  transition: all .2s ease;
+}
+.ref-link:hover,
+.prose a[href^="http"]:hover {
+  color: #c00020 !important;
+  background: rgba(192, 0, 32, 0.06);
+  text-decoration-color: #c00020 !important;
+}
+
+/* Make reference list items more compact */
+.prose ol li,
+.prose ul li {
+  margin: .35em 0;
+  line-height: 1.7;
+}
+
+/* Advanced tests sub-tabs */
+.adv-tab-btn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.85rem;
+  background: #fff;
+  border: 2px solid transparent;
+  transition: all .2s;
+  cursor: pointer;
+}
+.adv-tab-btn:hover {
+  background: #f1f5f9;
+  color: #002060;
+}
+.adv-tab-btn.active {
+  background: linear-gradient(135deg, #002060 0%, #c00020 100%);
+  color: #fff !important;
+  box-shadow: 0 6px 16px -4px rgba(0,32,96,0.45);
+}
+
+/* Hidden/shown advanced panels (Tailwind hidden is display:none) */
+.adv-panel { display: block; }
+.adv-panel.hidden { display: none; }
+
+/* Survey question card hover */
+.survey-q {
+  transition: all .2s;
+}
+.survey-q:hover {
+  border-color: #c00020;
+  box-shadow: 0 2px 10px -2px rgba(0,32,96,0.12);
+}
+
+/* Key pulse animation to attract attention when no key */
+.key-btn-pulse {
+  animation: keyPulse 2s ease-in-out infinite;
+}
+@keyframes keyPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); }
+  50% { box-shadow: 0 0 0 10px rgba(245, 158, 11, 0); }
+}
+
+/* APEX charts: match RTL + Tajawal */
+.apexcharts-legend-text,
+.apexcharts-xaxis-label,
+.apexcharts-yaxis-label,
+.apexcharts-tooltip-text,
+.apexcharts-title-text {
+  font-family: 'Tajawal', 'Cairo', sans-serif !important;
+}
+.apexcharts-toolbar {
+  z-index: 10 !important;
+}
+
+/* status badges used in T-Test/ANOVA/chi output */
+.status-badge.status-high {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #fff;
+}
+.status-badge.status-low {
+  background: linear-gradient(135deg, #c00020, #8a0015);
+  color: #fff;
+}
+.status-badge.status-normal {
+  background: #e2e8f0;
+  color: #475569;
+}
+.status-badge.status-outlier {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  color: #fff;
+}
+
+/* Provider pills styling (inherit from original but ensure consistency) */
+.provider-pill {
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: #f8fafc;
+  border: 2px solid #e2e8f0;
+  color: #475569;
+  font-weight: 700;
+  font-size: 0.8rem;
+  transition: all .2s;
+  cursor: pointer;
+}
+.provider-pill:hover { border-color: #c00020; color: #002060; }
+.provider-pill.active {
+  background: linear-gradient(135deg, #002060, #c00020);
+  color: #fff !important;
+  border-color: #002060;
+  box-shadow: 0 4px 12px -4px rgba(0,32,96,0.5);
+}
+
+/* Stat card animations */
+.stat-card {
+  position: relative;
+  padding: 14px 12px 10px;
+  background: #fff;
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all .25s cubic-bezier(.4,0,.2,1);
+  cursor: help;
+}
+.stat-card:hover {
+  transform: translateY(-2px);
+  border-color: #c00020;
+  box-shadow: 0 10px 24px -10px rgba(0,32,96,.3);
+}
+.stat-card .label { font-size: .72rem; color: #64748b; font-weight: 700; margin-bottom: 4px; }
+.stat-card .value { font-size: 1.4rem; font-weight: 900; color: #002060; line-height: 1.1; }
+.stat-card .hint {
+  position: absolute;
+  top: 8px; left: 8px;
+  font-size: .65rem;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+.stat-card .explain {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(0,32,96,.96), rgba(192,0,32,.96));
+  color: #fff;
+  padding: 12px;
+  font-size: .75rem;
+  line-height: 1.55;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .25s;
+  display: flex;
+  align-items: center;
+  border-radius: 10px;
+}
+.stat-card:hover .explain { opacity: 1; }
+
+/* KPI tiles inside executive summary */
+.exec-kpi {
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 14px;
+  padding: 14px;
+  backdrop-filter: blur(6px);
+}
+.exec-kpi .k-label { font-size: .78rem; color: #cbd5e1; margin-bottom: 4px; }
+.exec-kpi .k-value { font-size: 1.25rem; font-weight: 900; color: #fff; line-height: 1.1; }
+.exec-kpi .k-sub { font-size: .72rem; color: #e2e8f0; margin-top: 4px; opacity: .85; }
+
+/* Details accordion for responses */
+details > summary { list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details[open] > summary { background: rgba(0,32,96,.03); }
+
+/* Print layout */
+@media print {
+  header, footer, .tab-btn, .sub-tab-btn, nav, #toast-container,
+  #loading-overlay, #btn-open-apikey, #btn-open-account,
+  #apikey-modal, #account-modal,
+  .apexcharts-toolbar { display: none !important; }
+  .tab-panel { display: block !important; }
+  body { background: #fff !important; }
+}
+
+/* Responsive fixes for small screens */
+@media (max-width: 640px) {
+  .tab-btn { padding: 8px 12px; font-size: 0.82rem; }
+  .exec-kpi .k-value { font-size: 1.05rem; }
+  .stat-card .value { font-size: 1.15rem; }
+}
+
+/* Quick-select chips for data collection */
+.quick-chip {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  background: linear-gradient(90deg, #eef2ff, #fff1f2);
+  color: #002060;
+  border: 1px solid rgba(0, 32, 96, 0.15);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.quick-chip:hover {
+  background: linear-gradient(90deg, #002060, #c00020);
+  color: white;
+  border-color: transparent;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0, 32, 96, 0.25);
+}
+
+/* Header circular logo glow animation */
+@keyframes logoGlow {
+  0%, 100% { box-shadow: 0 0 20px rgba(192, 0, 32, 0.3); }
+  50%      { box-shadow: 0 0 30px rgba(0, 32, 96, 0.35); }
+}
+header .group .ring-2 { animation: logoGlow 3s ease-in-out infinite; }
+
+/* Developer section */
+#developers { scroll-margin-top: 80px; }
+
+/* =====================================================================
+ *  Student info panel — collapsible
+ * ===================================================================*/
+#student-aside { transition: padding .25s ease, box-shadow .25s ease; }
+#student-aside.student-aside-collapsed { padding: 0.75rem 1.1rem; }
+#student-aside.student-aside-collapsed > div:first-child { border-bottom: 0 !important; padding-bottom: 0.5rem !important; margin-bottom: 0 !important; }
+#btn-toggle-student  { border: 1px solid #e2e8f0; }
+#btn-toggle-student:hover { border-color: #002060; }
+#btn-toggle-student i { transition: transform .25s ease; }
+
+/* Smooth body transition */
+#student-body.student-body-expanded { animation: studentFadeIn .22s ease; }
+@keyframes studentFadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Floating re-open button shadow */
+#btn-reopen-student { box-shadow: 0 10px 25px rgba(0, 32, 96, 0.35), 0 4px 10px rgba(192, 0, 32, 0.25); }
+#btn-reopen-student:hover { transform: translateY(-2px) scale(1.03); }
+
+/* =====================================================================
+ *  Developer avatar — locked visual hint
+ * ===================================================================*/
+#dev-avatar {
+  -webkit-user-drag: none;
+  -khtml-user-drag: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  pointer-events: none; /* prevents right-click save in most browsers too */
+}

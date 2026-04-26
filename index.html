@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta name="description" content="منصة البحث العلمي التفاعلية لطلاب كلية الاقتصاد - جامعة غازي عنتاب"/>
+<title>طلاب كلية الاقتصاد | منصة البحث العلمي</title>
+<link rel="icon" type="image/png" href="/static/images/gaziantep-logo.png"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700;900&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css" rel="stylesheet"/>
+<!-- Interactive professional charts -->
+<script src="https://cdn.jsdelivr.net/npm/apexcharts@3.54.0/dist/apexcharts.min.js"></script>
+<!-- Keep Chart.js as fallback (legacy) -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/axios@1.6.5/dist/axios.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked@12.0.0/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/html-docx-js@0.3.1/dist/html-docx.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/file-saver@2.0.5/dist/FileSaver.min.js"></script>
+<link rel="stylesheet" href="/static/css/style.css"/>
+<link rel="stylesheet" href="/static/css/extra.css"/>
+</head>
+<body class="bg-slate-50">
+<div id="bg-gradient" class="fixed inset-0 -z-10"></div>
+
+<header class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b-2 border-[#c00020] shadow-md">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+    <!-- RIGHT side in RTL (first in DOM): circular logo + textual brand -->
+    <div class="flex items-center gap-3">
+      <!-- Circular logo on the RIGHT (top-right in RTL) -->
+      <div class="relative group cursor-pointer shrink-0" title="جامعة غازي عنتاب">
+        <div class="absolute -inset-1 bg-gradient-to-tr from-[#c00020] via-amber-400 to-[#002060] rounded-full blur opacity-60 group-hover:opacity-100 transition animate-pulse"></div>
+        <div class="relative w-12 h-12 md:w-14 md:h-14 rounded-full bg-white border-[3px] border-white shadow-lg ring-2 ring-[#002060]/20 overflow-hidden flex items-center justify-center">
+          <img src="/static/images/gaziantep-logo.png" alt="جامعة غازي عنتاب" class="w-[85%] h-[85%] object-contain"/>
+        </div>
+      </div>
+      <!-- Textual brand next to logo -->
+      <div class="flex flex-col items-start">
+        <h1 class="text-base md:text-xl font-black text-[#002060] leading-tight">طلاب كلية الاقتصاد</h1>
+        <p class="text-[10px] md:text-sm text-[#c00020] font-semibold leading-tight">جامعة غازي عنتاب — منصة البحث العلمي</p>
+      </div>
+    </div>
+    <!-- Center: nav -->
+    <nav class="hidden md:flex items-center gap-1 text-sm font-semibold">
+      <a href="#home" class="nav-link">الرئيسية</a>
+      <a href="#research" class="nav-link">البحث العلمي</a>
+      <a href="#data" class="nav-link">جمع البيانات</a>
+      <a href="#analysis" class="nav-link">التحليل الإحصائي</a>
+      <a href="#survey" class="nav-link">الاستبيانات</a>
+      <a href="#developers" class="nav-link">المطورون</a>
+    </nav>
+    <!-- LEFT side in RTL (last in DOM): action buttons -->
+    <div class="flex items-center gap-2">
+      <span id="trial-badge" class="hidden md:inline-flex items-center gap-1 px-3 py-1.5 bg-gradient-to-l from-amber-100 to-yellow-50 text-amber-800 rounded-full text-xs font-bold border border-amber-200">
+        <i class="fas fa-gift"></i><span id="trial-remaining">—</span>
+      </span>
+      <button id="btn-open-apikey" title="إعدادات مفتاح الذكاء الاصطناعي" class="w-10 h-10 flex items-center justify-center bg-slate-100 hover:bg-amber-100 text-slate-700 hover:text-amber-700 rounded-lg transition-all relative">
+        <i class="fas fa-key"></i>
+        <span id="apikey-status-dot" class="absolute top-1 left-1 w-2.5 h-2.5 rounded-full bg-red-500 border-2 border-white"></span>
+      </button>
+      <button id="btn-open-account" class="hidden md:inline-flex items-center gap-1 px-3 py-2 bg-gradient-to-l from-[#c00020] to-[#002060] text-white rounded-lg text-xs font-bold shadow hover:shadow-lg transition-all">
+        <i class="fas fa-user-graduate"></i><span id="account-btn-label">الحساب</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="home" class="relative overflow-hidden">
+  <div class="absolute inset-0 bg-gradient-to-bl from-[#002060] via-[#1a3a8a] to-[#c00020] opacity-95"></div>
+  <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 20% 50%, white 1px, transparent 1px), radial-gradient(circle at 80% 20%, white 1px, transparent 1px);background-size:50px 50px"></div>
+  <div class="relative max-w-7xl mx-auto px-4 py-12 md:py-20 grid md:grid-cols-2 gap-8 items-center">
+    <div class="text-white order-2 md:order-1">
+      <div class="floating-badge inline-flex items-center gap-2 px-3 py-1 bg-white/10 backdrop-blur border border-white/20 rounded-full text-xs font-bold mb-4">
+        <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></span>
+        منصة بحث علمي مدعومة بالذكاء الاصطناعي — النسخة المتقدمة 2.0
+      </div>
+      <h2 class="text-3xl md:text-5xl font-black leading-tight mb-5">
+        ابحث، حلّل، واكتب بحثك<br/>
+        <span class="bg-gradient-to-l from-amber-300 to-red-300 bg-clip-text text-transparent">بذكاء اصطناعي متكامل</span>
+      </h2>
+      <p class="text-base md:text-lg text-white/85 mb-6 leading-relaxed">
+        منصة متكاملة لطلاب كلية الاقتصاد — بحوث علمية أكاديمية رصينة (بنتائج واستنتاجات وإجابات أسئلة البحث)، تحليل إحصائي متقدم (ارتباط، T-Test، ANOVA، χ²)، تحليل استبيانات ومقابلات لدراسات الحالة، ورسوم بيانية تفاعلية احترافية.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href="#research" class="px-6 py-3 bg-white text-[#002060] rounded-lg font-black shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all">
+          <i class="fas fa-flask ml-2"></i>ابدأ البحث الآن
+        </a>
+        <a href="#survey" class="px-6 py-3 bg-white/10 backdrop-blur border border-white/30 text-white rounded-lg font-bold hover:bg-white/20 transition-all">
+          <i class="fas fa-clipboard-list ml-2"></i>تحليل استبيان / مقابلات
+        </a>
+      </div>
+      <div class="mt-8 grid grid-cols-4 gap-3 text-center">
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+          <div class="text-2xl font-black text-amber-300">AI</div>
+          <div class="text-xs text-white/80">مدمج بالكامل</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+          <div class="text-2xl font-black text-amber-300">20+</div>
+          <div class="text-xs text-white/80">أداة إحصائية</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+          <div class="text-2xl font-black text-amber-300">10</div>
+          <div class="text-xs text-white/80">عمليات مجانية</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur border border-white/15 rounded-xl p-3">
+          <div class="text-2xl font-black text-amber-300">PDF/DOCX</div>
+          <div class="text-xs text-white/80">تصدير جاهز</div>
+        </div>
+      </div>
+    </div>
+    <div class="order-1 md:order-2 flex items-center justify-center">
+      <div id="cap-container" class="w-full h-[380px] md:h-[460px] relative">
+        <div class="absolute inset-0 bg-white/5 backdrop-blur-sm rounded-3xl border border-white/10"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-4 py-10">
+
+  <!-- MAIN TABS -->
+  <div class="flex flex-wrap gap-2 mb-6 justify-center">
+    <button class="tab-btn active" data-tab="research"><i class="fas fa-microscope ml-1"></i>البحث العلمي</button>
+    <button class="tab-btn" data-tab="data"><i class="fas fa-database ml-1"></i>جمع البيانات الزمنية</button>
+    <button class="tab-btn" data-tab="analysis"><i class="fas fa-square-root-alt ml-1"></i>التحليل الإحصائي</button>
+    <button class="tab-btn" data-tab="advanced"><i class="fas fa-flask ml-1"></i>اختبارات متقدمة</button>
+    <button class="tab-btn" data-tab="survey"><i class="fas fa-clipboard-list ml-1"></i>استبيانات ودراسة حالة</button>
+    <button class="tab-btn" data-tab="kobo"><i class="fas fa-cloud-arrow-down ml-1"></i>KoboToolbox</button>
+  </div>
+
+  
+<section id="tab-research" class="tab-panel active" data-tab="research">
+  <div class="grid lg:grid-cols-3 gap-6">
+    <aside id="student-aside" class="lg:col-span-1 bg-white rounded-2xl shadow-lg border border-slate-200 p-5 h-fit sticky top-24 transition-all">
+      <div class="flex items-center gap-2 mb-4 pb-3 border-b">
+        <div class="w-10 h-10 bg-gradient-to-bl from-[#002060] to-[#c00020] rounded-lg flex items-center justify-center text-white shrink-0">
+          <i class="fas fa-user-graduate"></i>
+        </div>
+        <div class="flex-1 min-w-0">
+          <h3 class="font-black text-[#002060]">بيانات الطالب</h3>
+          <p class="text-xs text-slate-500">تُطبع كمقدمة للبحث</p>
+        </div>
+        <!-- Toggle button: collapse/expand the student info panel -->
+        <button id="btn-toggle-student" type="button"
+                title="إخفاء / إظهار نافذة بيانات الطالب"
+                class="w-9 h-9 rounded-lg bg-slate-100 hover:bg-[#002060] hover:text-white text-slate-600 flex items-center justify-center transition shrink-0"
+                aria-expanded="true" aria-controls="student-body">
+          <i id="student-toggle-icon" class="fas fa-chevron-up"></i>
+        </button>
+      </div>
+      <div id="student-body" class="student-body-expanded">
+        <div class="space-y-3">
+          <div><label class="form-label">اسم الطالب</label><input id="s-name" type="text" class="form-input" placeholder="الاسم الكامل"/></div>
+          <div><label class="form-label">الرقم الجامعي</label><input id="s-id" type="text" class="form-input" placeholder="مثال: 202312345"/></div>
+          <div><label class="form-label">الكلية</label><input id="s-college" type="text" class="form-input" value="كلية الاقتصاد - جامعة غازي عنتاب"/></div>
+          <div><label class="form-label">السنة الدراسية</label>
+            <select id="s-year" class="form-input">
+              <option value="">— اختر —</option>
+              <option>السنة التحضيرية</option><option>السنة الأولى</option><option>السنة الثانية</option>
+              <option>السنة الثالثة</option><option>السنة الرابعة</option><option>ماجستير</option><option>دكتوراه</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-5 p-3 bg-gradient-to-l from-amber-50 to-yellow-50 border border-amber-200 rounded-xl text-xs text-amber-900 leading-relaxed">
+          <i class="fas fa-lightbulb ml-1"></i>تُستخدم هذه البيانات كصفحة غلاف/مقدمة عند طباعة البحث أو تصديره PDF/Word.
+        </div>
+      </div>
+      <!-- Compact hint shown when collapsed -->
+      <div id="student-collapsed-hint" class="hidden text-xs text-slate-500 italic pt-1">
+        <i class="fas fa-eye-slash ml-1"></i>النافذة مخفية — اضغط الزر لإظهارها مرة أخرى.
+      </div>
+    </aside>
+
+    <!-- Floating re-open button (visible only when aside is fully collapsed on mobile) -->
+    <button id="btn-reopen-student" type="button" title="إظهار بيانات الطالب"
+            class="hidden fixed bottom-6 right-6 z-30 w-12 h-12 rounded-full bg-gradient-to-l from-[#002060] to-[#c00020] text-white shadow-xl hover:shadow-2xl flex items-center justify-center">
+      <i class="fas fa-user-graduate"></i>
+    </button>
+
+    <div class="lg:col-span-2 space-y-6">
+      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5">
+        <div class="flex items-center gap-2 mb-4">
+          <div class="w-10 h-10 bg-gradient-to-bl from-[#c00020] to-[#002060] rounded-lg flex items-center justify-center text-white">
+            <i class="fas fa-microscope"></i>
+          </div>
+          <div>
+            <h3 class="font-black text-[#002060] text-lg">إنشاء بحث علمي أكاديمي عميق</h3>
+            <p class="text-xs text-slate-500">وفق منهجية البحث الأكاديمي — نتائج، استنتاجات، إجابة أسئلة البحث، مراجع قابلة للنقر</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          <div>
+            <label class="form-label">موضوع البحث *</label>
+            <input id="r-topic" type="text" class="form-input" placeholder="مثال: أثر سعر صرف الليرة السورية على التضخم خلال الفترة 2011-2024"/>
+          </div>
+
+          <!-- NEW: research questions + hypotheses -->
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="form-label"><i class="fas fa-question-circle ml-1 text-[#c00020]"></i>أسئلة البحث (اختياري)</label>
+              <textarea id="r-questions" rows="3" class="form-input" placeholder="اكتب كل سؤال في سطر...&#10;- ما أثر X على Y؟&#10;- هل يوجد فرق جوهري بين ... و ...؟"></textarea>
+            </div>
+            <div>
+              <label class="form-label"><i class="fas fa-vial ml-1 text-[#c00020]"></i>الفرضيات (اختياري)</label>
+              <textarea id="r-hypotheses-text" rows="3" class="form-input" placeholder="H0: ...&#10;H1: ..."></textarea>
+            </div>
+          </div>
+
+          <div class="grid md:grid-cols-2 gap-3">
+            <div>
+              <label class="form-label">أهداف البحث (اختياري)</label>
+              <textarea id="r-objectives" rows="3" class="form-input" placeholder="اكتب الأهداف التي تريد أن يركز عليها البحث..."></textarea>
+            </div>
+            <div>
+              <label class="form-label">المنهجية المطلوبة (اختياري)</label>
+              <textarea id="r-methodology" rows="3" class="form-input" placeholder="منهج وصفي / تحليلي / قياسي / مقارن / دراسة حالة..."></textarea>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+            <div>
+              <label class="form-label"><i class="fas fa-layer-group ml-1 text-[#c00020]"></i> عمق البحث</label>
+              <select id="r-depth" class="form-input">
+                <option value="brief">موجز (1500-2500 كلمة)</option>
+                <option value="standard" selected>قياسي (4000-5500)</option>
+                <option value="detailed">مفصّل (7000-10000)</option>
+                <option value="comprehensive">شامل جداً (12000-18000)</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label"><i class="fas fa-pen-nib ml-1 text-[#c00020]"></i> أسلوب الكتابة</label>
+              <select id="r-style" class="form-input">
+                <option value="academic" selected>أكاديمي رصين</option>
+                <option value="simplified">أكاديمي مبسّط</option>
+                <option value="analytical">تحليلي نقدي</option>
+                <option value="applied">تطبيقي عملي</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label"><i class="fas fa-language ml-1 text-[#c00020]"></i> اللغة</label>
+              <select id="r-lang" class="form-input">
+                <option value="ar" selected>العربية</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label"><i class="fas fa-book ml-1 text-[#c00020]"></i> عدد المراجع</label>
+              <select id="r-refs" class="form-input">
+                <option value="10">10 مراجع</option>
+                <option value="15" selected>15 مرجعاً</option>
+                <option value="20">20 مرجعاً</option>
+                <option value="30">30 مرجعاً</option>
+                <option value="40">40 مرجعاً</option>
+              </select>
+            </div>
+          </div>
+          <div class="grid md:grid-cols-3 gap-3">
+            <div>
+              <label class="form-label"><i class="fas fa-calendar ml-1 text-[#c00020]"></i>الإطار الزمني (اختياري)</label>
+              <input id="r-period" type="text" class="form-input" placeholder="مثال: 2011-2024"/>
+            </div>
+            <div>
+              <label class="form-label"><i class="fas fa-map-marker-alt ml-1 text-[#c00020]"></i>الإطار الجغرافي (اختياري)</label>
+              <input id="r-geo" type="text" class="form-input" placeholder="مثال: سوريا، تركيا، الشرق الأوسط..."/>
+            </div>
+            <div>
+              <label class="form-label"><i class="fas fa-scroll ml-1 text-[#c00020]"></i>نمط توثيق المراجع</label>
+              <select id="r-cite-style" class="form-input">
+                <option value="apa" selected>APA 7 (مع روابط DOI/URL)</option>
+                <option value="harvard">Harvard (مع روابط)</option>
+                <option value="chicago">Chicago (مع روابط)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="bg-gradient-to-l from-slate-50 to-blue-50/30 border border-slate-200 rounded-xl p-4">
+            <div class="text-xs font-black text-[#002060] mb-3">
+              <i class="fas fa-plus-circle ml-1 text-[#c00020]"></i>محتوى إضافي في البحث (مُحسَّن)
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-2 text-sm">
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-abstract" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">ملخص (Abstract)</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-equations" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">معادلات اقتصادية</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-tables" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">جداول بيانات</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-examples" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">أمثلة ودراسات حالة</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-hypotheses" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">اختبار الفرضيات</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-previous" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">دراسات سابقة موسّعة</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-findings" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">نتائج مفصّلة</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-conclusions" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">استنتاجات وتوصيات</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-answers" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">إجابات أسئلة البحث</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-limitations" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">حدود البحث</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-future" type="checkbox" checked class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">أبحاث مستقبلية مقترحة</span></label>
+              <label class="flex items-center gap-2 cursor-pointer p-2 hover:bg-white rounded-lg transition"><input id="r-glossary" type="checkbox" class="w-4 h-4 accent-[#c00020]"/><span class="font-semibold text-slate-700">قائمة مصطلحات</span></label>
+            </div>
+          </div>
+          <button id="btn-generate-research" class="w-full py-3 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-black rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-60">
+            <i class="fas fa-rocket ml-2"></i>توليد البحث العلمي الأكاديمي
+          </button>
+          <p class="text-xs text-slate-500 text-center">
+            <i class="fas fa-info-circle ml-1 text-amber-600"></i>
+            عمق "شامل جداً" قد يحتاج 3-5 دقائق (يُفضَّل gpt-4o أو Claude أو DeepSeek). Groq المجاني ممتاز للعمق القياسي.
+          </p>
+        </div>
+      </div>
+
+      <div id="research-result" class="hidden bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+        <div class="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b">
+          <h3 class="font-black text-[#002060] text-lg"><i class="fas fa-scroll ml-1 text-[#c00020]"></i>البحث الناتج</h3>
+          <div class="flex gap-2 flex-wrap">
+            <button id="btn-copy-research" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold"><i class="fas fa-copy ml-1"></i> نسخ</button>
+            <button id="btn-print-research" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold"><i class="fas fa-print ml-1"></i> طباعة</button>
+            <button id="btn-word-research" class="px-3 py-1.5 bg-[#002060] hover:bg-[#001340] text-white rounded-lg text-xs font-bold"><i class="fas fa-file-word ml-1"></i> Word</button>
+            <button id="btn-pdf-research" class="px-3 py-1.5 bg-[#c00020] hover:bg-[#8a0015] text-white rounded-lg text-xs font-bold"><i class="fas fa-file-pdf ml-1"></i> PDF</button>
+          </div>
+        </div>
+        <div id="research-content" class="prose prose-slate max-w-none"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+<section id="tab-data" class="tab-panel" data-tab="data">
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 mb-6">
+    <div class="flex items-center gap-2 mb-5">
+      <div class="w-12 h-12 bg-gradient-to-bl from-[#002060] to-[#c00020] rounded-xl flex items-center justify-center text-white text-xl">
+        <i class="fas fa-database"></i>
+      </div>
+      <div>
+        <h3 class="font-black text-[#002060] text-lg">جمع البيانات الزمنية التلقائي</h3>
+        <p class="text-xs text-slate-500">أدخل سياق البيانات ونطاق السنوات، وسيقوم الذكاء الاصطناعي بجمع الأرقام من المصادر المعروفة (البنك الدولي، IMF، البنوك المركزية...) ثم تحليلها</p>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <div>
+        <label class="form-label"><i class="fas fa-search-plus ml-1 text-[#c00020]"></i>سياق البيانات</label>
+        <textarea id="d-context" rows="2" class="form-input" placeholder="أمثلة: سعر صرف الليرة السورية مقابل الدولار — معدل التضخم في تركيا — عدد سكان سوريا — إنتاج النفط العالمي..."></textarea>
+        <div class="flex flex-wrap gap-2 mt-2">
+          <button type="button" class="quick-chip" data-ctx="سعر صرف الليرة السورية مقابل الدولار" data-start="2011" data-end="2026">الليرة السورية مقابل الدولار</button>
+          <button type="button" class="quick-chip" data-ctx="سعر صرف الليرة التركية مقابل الدولار" data-start="2011" data-end="2026">الليرة التركية مقابل الدولار</button>
+          <button type="button" class="quick-chip" data-ctx="معدل التضخم في سوريا" data-start="2011" data-end="2026">التضخم في سوريا</button>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+        <div><label class="form-label"><i class="fas fa-clock ml-1"></i> من سنة</label><input id="d-start" type="number" class="form-input" value="2011" min="1900" max="2030"/></div>
+        <div><label class="form-label"><i class="fas fa-clock ml-1"></i> إلى سنة</label><input id="d-end" type="number" class="form-input" value="2026" min="1900" max="2030"/></div>
+        <div class="col-span-2"><label class="form-label"><i class="fas fa-hashtag ml-1"></i> وحدة القياس (اختياري)</label><input id="d-unit" type="text" class="form-input" placeholder="مثال: ليرة سورية/دولار — % — مليار دولار..."/></div>
+      </div>
+      <button id="btn-collect-data" class="w-full py-3 bg-gradient-to-l from-[#c00020] to-[#002060] text-white font-black rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-60">
+        <i class="fas fa-satellite-dish ml-2"></i>جمع البيانات وتحليلها
+      </button>
+      <p class="text-xs text-slate-500 text-center mt-1">
+        <i class="fas fa-shield-alt text-emerald-600 ml-1"></i>
+        مجموعات مُنسَّقة موثوقة: الليرة السورية/التركية ، التضخم في سوريا (من Karam Shaar ، البنك الدولي ، IMF ، TCMB) — لكل السنوات 2011-2026.
+      </p>
+    </div>
+  </div>
+
+  <div id="data-result" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4 pb-3 border-b">
+        <div>
+          <h3 id="d-title" class="font-black text-[#002060] text-lg"></h3>
+          <p id="d-source" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <div class="flex gap-2">
+          <button id="btn-copy-data" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold"><i class="fas fa-copy ml-1"></i> نسخ CSV</button>
+          <button id="btn-use-in-analysis" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold"><i class="fas fa-arrow-left ml-1"></i> استخدام في التحليل الإحصائي</button>
+        </div>
+      </div>
+      <div id="d-notes" class="mb-4 text-sm p-3 bg-amber-50 border border-amber-200 rounded-lg text-amber-900 hidden"></div>
+      <div class="grid lg:grid-cols-5 gap-4">
+        <div class="bg-slate-50 rounded-xl p-3 border border-slate-200 lg:col-span-3">
+          <div id="chart-series-apex" style="min-height:340px"></div>
+        </div>
+        <div class="overflow-auto max-h-[520px] border border-slate-200 rounded-xl lg:col-span-2 relative">
+          <table class="w-full text-sm" id="data-table">
+            <thead class="bg-gradient-to-l from-[#002060] to-[#1a3a8a] text-white sticky top-0 z-10">
+              <tr>
+                <th class="px-3 py-2 text-right">السنة</th>
+                <th class="px-3 py-2 text-right">القيمة</th>
+                <th class="px-3 py-2 text-center">% التغيّر</th>
+                <th class="px-3 py-2 text-right">Bar</th>
+                <th class="px-3 py-2 text-right">ملاحظة</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div id="d-stats-cards" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+  </div>
+</section>
+
+  
+<section id="tab-analysis" class="tab-panel" data-tab="analysis">
+  <div class="grid lg:grid-cols-3 gap-6">
+    <div class="lg:col-span-1 bg-white rounded-2xl shadow-lg border border-slate-200 p-5 h-fit">
+      <div class="flex items-center gap-2 mb-4 pb-3 border-b">
+        <div class="w-10 h-10 bg-gradient-to-bl from-[#002060] to-[#c00020] rounded-lg flex items-center justify-center text-white"><i class="fas fa-square-root-alt"></i></div>
+        <div><h3 class="font-black text-[#002060]">مُدخلات التحليل</h3><p class="text-xs text-slate-500">أدخل البيانات للتحليل</p></div>
+      </div>
+      <div class="space-y-3">
+        <div>
+          <label class="form-label"><i class="fas fa-tags ml-1"></i>التسميات / الزمن (اختياري)</label>
+          <textarea id="a-labels" rows="4" class="form-input font-mono text-sm" placeholder="2011&#10;2012&#10;2013&#10;..."></textarea>
+        </div>
+        <div>
+          <label class="form-label"><i class="fas fa-calculator ml-1"></i>الأرقام *</label>
+          <textarea id="a-values" rows="6" class="form-input font-mono text-sm" placeholder="48&#10;61&#10;100&#10;165&#10;..."></textarea>
+          <p class="text-xs text-slate-400 mt-1">رقم في كل سطر، أو مفصولة بفاصلة</p>
+        </div>
+        <div>
+          <label class="form-label">السياق الوصفي (اختياري)</label>
+          <input id="a-context" type="text" class="form-input" placeholder="مثال: سعر صرف الدولار بالليرة..."/>
+        </div>
+        <button id="btn-analyze" class="w-full py-3 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-black rounded-xl shadow-lg hover:shadow-xl transition-all disabled:opacity-60">
+          <i class="fas fa-chart-pie ml-2"></i>تحليل البيانات
+        </button>
+      </div>
+    </div>
+
+    <div class="lg:col-span-2 space-y-6">
+      <div id="analysis-result" class="hidden space-y-6">
+        <div id="a-executive-summary" class="bg-gradient-to-l from-[#002060] to-[#1a3a8a] rounded-2xl shadow-xl p-5 text-white">
+          <div class="flex items-center gap-2 mb-3">
+            <div class="w-10 h-10 bg-white/15 rounded-lg flex items-center justify-center"><i class="fas fa-bolt text-amber-300"></i></div>
+            <h4 class="font-black text-lg">الملخّص التنفيذي السريع</h4>
+          </div>
+          <div id="a-summary-content" class="grid md:grid-cols-2 gap-3 text-sm"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
+          <div class="flex flex-wrap gap-1 p-2 bg-slate-50 border-b border-slate-200" id="sub-tabs">
+            <button class="sub-tab-btn active" data-sub="cards"><i class="fas fa-th ml-1"></i> البطاقات الإحصائية</button>
+            <button class="sub-tab-btn" data-sub="charts"><i class="fas fa-chart-area ml-1"></i> الرسوم التفاعلية</button>
+            <button class="sub-tab-btn" data-sub="trend"><i class="fas fa-chart-line ml-1"></i> الاتجاه والانحدار</button>
+            <button class="sub-tab-btn" data-sub="distribution"><i class="fas fa-chart-bar ml-1"></i> شكل التوزيع</button>
+            <button class="sub-tab-btn" data-sub="details"><i class="fas fa-table ml-1"></i> جدول تفصيلي</button>
+            <button class="sub-tab-btn" data-sub="interpret"><i class="fas fa-brain ml-1"></i> التفسير الذكي</button>
+          </div>
+
+          <div class="sub-panel active p-5" data-sub="cards">
+            <div class="text-xs text-slate-500 mb-3"><i class="fas fa-lightbulb ml-1 text-amber-500"></i>مرّر الماوس فوق أي بطاقة لرؤية شرح المؤشر وقراءته العلمية</div>
+            <div id="a-stats-cards" class="grid grid-cols-2 md:grid-cols-3 gap-3"></div>
+          </div>
+
+          <div class="sub-panel p-5" data-sub="charts">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-chart-line ml-1 text-[#c00020]"></i>السلسلة الزمنية + المتوسط + الحدود</h5>
+                <div id="apex-line" style="min-height:260px"></div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-chart-bar ml-1 text-[#c00020]"></i>التوزيع التكراري (Histogram)</h5>
+                <div id="apex-hist" style="min-height:260px"></div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-chart-area ml-1 text-[#c00020]"></i>نسب التغيّر السنوية (%)</h5>
+                <div id="apex-change" style="min-height:260px"></div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-box ml-1 text-[#c00020]"></i>Box Plot (صندوق وشعيرات تفاعلي)</h5>
+                <div id="apex-box" style="min-height:260px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-panel p-5" data-sub="trend">
+            <div id="a-trend-summary" class="grid md:grid-cols-3 gap-3 mb-4"></div>
+            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+              <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-chart-line ml-1 text-[#c00020]"></i>الانحدار الخطي (OLS) + المتوسط المتحرك + توقّع</h5>
+              <div id="apex-trend" style="min-height:320px"></div>
+            </div>
+            <div id="a-regression-equation" class="mt-4 bg-amber-50 border border-amber-200 rounded-xl p-4 text-center"></div>
+          </div>
+
+          <div class="sub-panel p-5" data-sub="distribution">
+            <div id="a-shape-summary" class="grid md:grid-cols-3 gap-3 mb-4"></div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-wave-square ml-1 text-[#c00020]"></i>Z-Scores</h5>
+                <div id="apex-zscore" style="min-height:260px"></div>
+              </div>
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
+                <h5 class="font-bold text-[#002060] mb-2 text-sm"><i class="fas fa-sort ml-1 text-[#c00020]"></i>المئينات (Percentiles)</h5>
+                <div id="apex-percentile" style="min-height:260px"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="sub-panel p-5" data-sub="details">
+            <div class="overflow-auto max-h-[500px] border border-slate-200 rounded-xl">
+              <table class="w-full text-sm" id="a-detail-table">
+                <thead class="bg-gradient-to-l from-[#002060] to-[#1a3a8a] text-white sticky top-0 z-10">
+                  <tr>
+                    <th class="px-3 py-2 text-right">#</th><th class="px-3 py-2 text-right">التسمية</th>
+                    <th class="px-3 py-2 text-right">القيمة</th><th class="px-3 py-2 text-right">الانحراف عن المتوسط</th>
+                    <th class="px-3 py-2 text-right">Z-Score</th><th class="px-3 py-2 text-right">% التغيّر</th>
+                    <th class="px-3 py-2 text-right">الحالة</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <button id="btn-export-csv" class="mt-3 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-bold">
+              <i class="fas fa-file-csv ml-1"></i> تصدير الجدول CSV
+            </button>
+          </div>
+
+          <div class="sub-panel p-5" data-sub="interpret">
+            <div class="flex items-center justify-between flex-wrap gap-2 mb-3 pb-3 border-b">
+              <h4 class="font-black text-[#002060] flex items-center gap-2"><i class="fas fa-brain text-[#c00020]"></i>التفسير العلمي المفصّل (بالذكاء الاصطناعي)</h4>
+              <div class="flex gap-2">
+                <button id="btn-copy-interp" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold"><i class="fas fa-copy ml-1"></i> نسخ</button>
+                <button id="btn-word-interp" class="px-3 py-1.5 bg-[#002060] hover:bg-[#001340] text-white rounded-lg text-xs font-bold"><i class="fas fa-file-word ml-1"></i> Word</button>
+                <button id="btn-pdf-interp" class="px-3 py-1.5 bg-[#c00020] hover:bg-[#8a0015] text-white rounded-lg text-xs font-bold"><i class="fas fa-file-pdf ml-1"></i> PDF</button>
+              </div>
+            </div>
+            <div id="a-interpretation" class="prose prose-slate max-w-none text-sm"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="analysis-empty" class="bg-white rounded-2xl shadow-lg border border-slate-200 p-10 text-center">
+        <i class="fas fa-square-root-alt text-6xl text-slate-200 mb-3"></i>
+        <h4 class="font-black text-slate-500">في انتظار البيانات</h4>
+        <p class="text-sm text-slate-400 mt-1">أدخل سلسلة أرقام على اليمين ثم اضغط "تحليل البيانات" لترى كل المؤشرات الإحصائية.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+  
+<section id="tab-advanced" class="tab-panel" data-tab="advanced">
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 mb-6">
+    <div class="flex items-center gap-2 mb-4">
+      <div class="w-10 h-10 bg-gradient-to-bl from-[#c00020] to-[#002060] rounded-lg flex items-center justify-center text-white"><i class="fas fa-flask"></i></div>
+      <div>
+        <h3 class="font-black text-[#002060] text-lg">مختبر الاختبارات الإحصائية المتقدمة</h3>
+        <p class="text-xs text-slate-500">ارتباط، اختبار T، ANOVA، كاي تربيع — مع تفسير علمي تلقائي</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap gap-1 p-2 bg-slate-50 border-b border-slate-200 rounded-t-xl" id="adv-sub-tabs">
+      <button class="adv-tab-btn active" data-adv="corr"><i class="fas fa-link ml-1"></i> الارتباط</button>
+      <button class="adv-tab-btn" data-adv="ttest"><i class="fas fa-balance-scale ml-1"></i> T-Test</button>
+      <button class="adv-tab-btn" data-adv="anova"><i class="fas fa-layer-group ml-1"></i> ANOVA</button>
+      <button class="adv-tab-btn" data-adv="chi2"><i class="fas fa-table ml-1"></i> كاي تربيع χ²</button>
+    </div>
+
+    <!-- CORRELATION -->
+    <div class="adv-panel active p-5" data-adv="corr">
+      <div class="grid md:grid-cols-3 gap-3 mb-3">
+        <div><label class="form-label">المتغير X (رقم في كل سطر)</label><textarea id="corr-x" rows="6" class="form-input font-mono text-sm" placeholder="10&#10;12&#10;15&#10;..."></textarea></div>
+        <div><label class="form-label">المتغير Y (رقم في كل سطر)</label><textarea id="corr-y" rows="6" class="form-input font-mono text-sm" placeholder="200&#10;220&#10;250&#10;..."></textarea></div>
+        <div>
+          <label class="form-label">سياق المتغيرات (اختياري)</label>
+          <input id="corr-context" class="form-input" placeholder="مثال: العلاقة بين التضخم وسعر الصرف"/>
+          <label class="form-label mt-3">اسم X</label>
+          <input id="corr-xname" class="form-input" placeholder="التضخم"/>
+          <label class="form-label mt-2">اسم Y</label>
+          <input id="corr-yname" class="form-input" placeholder="سعر الصرف"/>
+        </div>
+      </div>
+      <button id="btn-corr" class="px-5 py-2.5 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-bold rounded-lg shadow"><i class="fas fa-play ml-1"></i> احسب الارتباط</button>
+      <div id="corr-result" class="mt-5"></div>
+    </div>
+
+    <!-- T-TEST -->
+    <div class="adv-panel p-5 hidden" data-adv="ttest">
+      <div class="grid md:grid-cols-3 gap-3 mb-3">
+        <div><label class="form-label">المجموعة A</label><textarea id="tt-a" rows="6" class="form-input font-mono text-sm" placeholder="72&#10;78&#10;85&#10;..."></textarea></div>
+        <div><label class="form-label">المجموعة B</label><textarea id="tt-b" rows="6" class="form-input font-mono text-sm" placeholder="68&#10;70&#10;74&#10;..."></textarea></div>
+        <div>
+          <label class="form-label">سياق (اختياري)</label>
+          <input id="tt-context" class="form-input" placeholder="مثال: مقارنة نتائج طلاب مجموعتين"/>
+        </div>
+      </div>
+      <button id="btn-ttest" class="px-5 py-2.5 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-bold rounded-lg shadow"><i class="fas fa-play ml-1"></i> احسب T-Test</button>
+      <div id="tt-result" class="mt-5"></div>
+    </div>
+
+    <!-- ANOVA -->
+    <div class="adv-panel p-5 hidden" data-adv="anova">
+      <div class="space-y-3 mb-3" id="anova-groups">
+        <div class="flex items-start gap-2"><div class="flex-1"><label class="form-label">المجموعة 1</label><textarea class="form-input font-mono text-sm anova-g" rows="4" placeholder="قيم المجموعة 1"></textarea></div></div>
+        <div class="flex items-start gap-2"><div class="flex-1"><label class="form-label">المجموعة 2</label><textarea class="form-input font-mono text-sm anova-g" rows="4" placeholder="قيم المجموعة 2"></textarea></div></div>
+        <div class="flex items-start gap-2"><div class="flex-1"><label class="form-label">المجموعة 3</label><textarea class="form-input font-mono text-sm anova-g" rows="4" placeholder="قيم المجموعة 3"></textarea></div></div>
+      </div>
+      <div class="flex gap-2 mb-3">
+        <button id="btn-add-anova" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm"><i class="fas fa-plus ml-1"></i>إضافة مجموعة</button>
+        <button id="btn-anova" class="px-5 py-2.5 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-bold rounded-lg shadow"><i class="fas fa-play ml-1"></i> احسب ANOVA</button>
+      </div>
+      <div><label class="form-label">سياق (اختياري)</label><input id="anova-context" class="form-input" placeholder="مثال: مقارنة ثلاث أساليب تدريس"/></div>
+      <div id="anova-result" class="mt-5"></div>
+    </div>
+
+    <!-- CHI-SQUARE -->
+    <div class="adv-panel p-5 hidden" data-adv="chi2">
+      <p class="text-sm text-slate-600 mb-3">
+        <i class="fas fa-info-circle ml-1 text-amber-600"></i>
+        أدخل جدول التقاطعات (Contingency table). كل صف في سطر، والقيم مفصولة بفواصل أو مسافات.
+      </p>
+      <textarea id="chi-matrix" rows="6" class="form-input font-mono text-sm" placeholder="30, 10&#10;20, 40"></textarea>
+      <div class="mt-3"><label class="form-label">سياق (اختياري)</label><input id="chi-context" class="form-input" placeholder="مثال: علاقة الجنس بتفضيل التخصص"/></div>
+      <button id="btn-chi2" class="mt-3 px-5 py-2.5 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-bold rounded-lg shadow"><i class="fas fa-play ml-1"></i> احسب χ²</button>
+      <div id="chi-result" class="mt-5"></div>
+    </div>
+  </div>
+</section>
+
+  
+<section id="tab-survey" class="tab-panel" data-tab="survey">
+
+  <!-- BUILDER -->
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5 mb-6">
+    <div class="flex items-center gap-2 mb-4">
+      <div class="w-10 h-10 bg-gradient-to-bl from-[#002060] to-[#c00020] rounded-lg flex items-center justify-center text-white"><i class="fas fa-clipboard-list"></i></div>
+      <div>
+        <h3 class="font-black text-[#002060] text-lg">بناء وتحليل استبيان / مقابلات (دراسة حالة)</h3>
+        <p class="text-xs text-slate-500">صمّم أسئلة الاستبيان، أدخِل الردود، أضف نصوص مقابلات — وسنقدم تحليلاً كمياً ونوعياً ودراسة حالة متكاملة.</p>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <label class="form-label"><i class="fas fa-info-circle ml-1 text-[#c00020]"></i>سياق دراسة الحالة</label>
+      <textarea id="sv-case-context" rows="2" class="form-input" placeholder="مثال: دراسة حالة: أثر العمل عن بُعد على إنتاجية موظفي البنوك في سوريا 2020-2024..."></textarea>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <!-- Questions Builder -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-black text-[#002060]"><i class="fas fa-question-circle ml-1 text-[#c00020]"></i>أسئلة الاستبيان</h4>
+          <button id="btn-add-question" class="px-3 py-1 bg-[#002060] text-white rounded-lg text-xs font-bold"><i class="fas fa-plus ml-1"></i>إضافة سؤال</button>
+        </div>
+        <div id="sv-questions" class="space-y-2 max-h-[380px] overflow-auto"></div>
+        <div class="mt-3 flex gap-2 flex-wrap">
+          <button id="btn-load-sample-survey" class="text-xs px-3 py-1.5 bg-amber-100 text-amber-900 rounded-lg font-bold"><i class="fas fa-magic ml-1"></i>نموذج جاهز</button>
+          <button id="btn-export-survey" class="text-xs px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg font-bold"><i class="fas fa-download ml-1"></i>تصدير JSON</button>
+          <label class="text-xs px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg font-bold cursor-pointer"><i class="fas fa-upload ml-1"></i>استيراد JSON<input id="file-import-survey" type="file" accept=".json" class="hidden"/></label>
+        </div>
+      </div>
+
+      <!-- Responses editor -->
+      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h4 class="font-black text-[#002060]"><i class="fas fa-users ml-1 text-[#c00020]"></i>ردود المشاركين <span id="sv-responses-count" class="text-xs bg-white px-2 py-0.5 rounded-full text-slate-500"></span></h4>
+          <div class="flex gap-1">
+            <button id="btn-add-response" class="px-3 py-1 bg-emerald-600 text-white rounded-lg text-xs font-bold"><i class="fas fa-plus ml-1"></i>رد جديد</button>
+          </div>
+        </div>
+        <div id="sv-responses" class="space-y-2 max-h-[380px] overflow-auto"></div>
+        <div class="mt-3 text-xs text-slate-500">
+          <i class="fas fa-lightbulb ml-1 text-amber-500"></i>يمكن استيراد الردود من ملف CSV أدناه.
+        </div>
+        <label class="mt-2 inline-flex items-center text-xs px-3 py-1.5 bg-slate-200 text-slate-700 rounded-lg font-bold cursor-pointer">
+          <i class="fas fa-file-csv ml-1"></i>استيراد ردود CSV
+          <input id="file-import-responses" type="file" accept=".csv" class="hidden"/>
+        </label>
+      </div>
+    </div>
+
+    <!-- Interviews -->
+    <div class="mt-5 bg-slate-50 border border-slate-200 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-3">
+        <h4 class="font-black text-[#002060]"><i class="fas fa-user-friends ml-1 text-[#c00020]"></i>المقابلات النوعية (اختياري)</h4>
+        <button id="btn-add-interview" class="px-3 py-1 bg-[#c00020] text-white rounded-lg text-xs font-bold"><i class="fas fa-plus ml-1"></i>مقابلة جديدة</button>
+      </div>
+      <div id="sv-interviews" class="space-y-2"></div>
+    </div>
+
+    <button id="btn-survey-analyze" class="mt-5 w-full py-3 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-black rounded-xl shadow-lg hover:shadow-xl transition-all">
+      <i class="fas fa-microscope ml-1"></i>تحليل الاستبيان والمقابلات (دراسة حالة متكاملة)
+    </button>
+  </div>
+
+  <!-- RESULT -->
+  <div id="sv-result" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-4 pb-3 border-b">
+        <h3 class="font-black text-[#002060] text-lg"><i class="fas fa-chart-pie ml-1 text-[#c00020]"></i>التحليل الكمي للاستبيان</h3>
+        <div class="flex gap-2">
+          <button id="btn-copy-survey" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 rounded-lg text-xs font-bold"><i class="fas fa-copy ml-1"></i>نسخ</button>
+          <button id="btn-word-survey" class="px-3 py-1.5 bg-[#002060] hover:bg-[#001340] text-white rounded-lg text-xs font-bold"><i class="fas fa-file-word ml-1"></i>Word</button>
+          <button id="btn-pdf-survey" class="px-3 py-1.5 bg-[#c00020] hover:bg-[#8a0015] text-white rounded-lg text-xs font-bold"><i class="fas fa-file-pdf ml-1"></i>PDF</button>
+        </div>
+      </div>
+      <div id="sv-quant-cards" class="grid md:grid-cols-2 gap-4"></div>
+    </div>
+
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5">
+      <h3 class="font-black text-[#002060] text-lg mb-3 pb-3 border-b"><i class="fas fa-brain ml-1 text-[#c00020]"></i>تقرير دراسة الحالة المتكامل (كمي + نوعي)</h3>
+      <div id="sv-report" class="prose prose-slate max-w-none"></div>
+    </div>
+  </div>
+</section>
+
+  
+<section id="tab-kobo" class="tab-panel" data-tab="kobo">
+  <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-6 mb-6">
+    <div class="flex items-start gap-3 mb-5 pb-4 border-b">
+      <div class="w-12 h-12 bg-gradient-to-bl from-emerald-600 to-teal-700 rounded-xl flex items-center justify-center text-white text-2xl shrink-0">
+        <i class="fas fa-cloud-arrow-down"></i>
+      </div>
+      <div>
+        <h3 class="font-black text-[#002060] text-lg">تكامل مباشر مع KoboToolbox</h3>
+        <p class="text-xs text-slate-600 mt-1 leading-relaxed">اجلب نماذج الاستبيانات وردودها من حسابك على KoboToolbox واحصل على تحليل عميق تلقائي (كمي + نوعي)، ثم أرسلها مباشرة لتحليل دراسة الحالة بالذكاء الاصطناعي.</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-3 mb-4">
+      <div>
+        <label class="form-label"><i class="fas fa-server ml-1 text-emerald-700"></i>خادم Kobo (Server)</label>
+        <select id="kobo-base" class="form-input">
+          <option value="https://kf.kobotoolbox.org" selected>kf.kobotoolbox.org (Non-humanitarian)</option>
+          <option value="https://kobo.humanitarianresponse.info">kobo.humanitarianresponse.info (OCHA)</option>
+          <option value="">— مخصص —</option>
+        </select>
+        <input id="kobo-base-custom" type="text" class="form-input mt-2 hidden" placeholder="https://your-kobo-server.com"/>
+      </div>
+      <div class="md:col-span-2">
+        <label class="form-label"><i class="fas fa-key ml-1 text-emerald-700"></i>رمز التوثيق (API Token)</label>
+        <input id="kobo-token" type="password" class="form-input font-mono" placeholder="الصق رمز API الخاص بك هنا..."/>
+        <p class="text-[11px] text-slate-500 mt-1">احصل عليه من: <a href="https://kf.kobotoolbox.org/token/?format=json" target="_blank" class="text-emerald-700 font-bold hover:underline">kf.kobotoolbox.org/token</a> (بعد تسجيل الدخول)</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-3 mb-4">
+      <div class="md:col-span-2">
+        <label class="form-label"><i class="fas fa-id-badge ml-1 text-emerald-700"></i>معرّف النموذج (Asset UID)</label>
+        <input id="kobo-asset" type="text" class="form-input font-mono" placeholder="مثل: aABCDEFGHIJKL1234"/>
+        <p class="text-[11px] text-slate-500 mt-1">تجده في رابط نموذجك بعد <code>/forms/</code> في لوحة تحكم Kobo</p>
+      </div>
+      <div>
+        <label class="form-label"><i class="fas fa-hashtag ml-1"></i>حد الردود (الحد الأقصى)</label>
+        <input id="kobo-limit" type="number" class="form-input" value="2000" min="1" max="30000"/>
+      </div>
+    </div>
+
+    <div class="flex gap-2 flex-wrap">
+      <button id="btn-kobo-fetch" class="px-5 py-2.5 bg-gradient-to-l from-emerald-600 to-teal-700 text-white font-bold rounded-lg shadow hover:shadow-lg">
+        <i class="fas fa-download ml-1"></i>جلب النموذج والردود
+      </button>
+      <button id="btn-kobo-save" class="px-5 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-lg hover:bg-slate-200">
+        <i class="fas fa-floppy-disk ml-1"></i>حفظ إعدادات Kobo محلياً
+      </button>
+      <button id="btn-kobo-clear" class="px-5 py-2.5 bg-slate-100 text-slate-700 font-bold rounded-lg hover:bg-slate-200">
+        <i class="fas fa-eraser ml-1"></i>مسح
+      </button>
+    </div>
+
+    <div class="mt-4 p-3 bg-emerald-50 border border-emerald-200 rounded-xl text-xs text-emerald-900 leading-relaxed">
+      <strong><i class="fas fa-info-circle ml-1"></i>كيف يعمل التكامل؟</strong>
+      <ol class="mt-2 space-y-1 list-decimal pr-5">
+        <li>نستدعي <code>GET /api/v2/assets/{uid}</code> لجلب بنية النموذج (الأسئلة ونوعها).</li>
+        <li>نستدعي <code>GET /api/v2/assets/{uid}/data</code> لجلب كل الردود.</li>
+        <li>نكتشف تلقائياً نوع كل سؤال (رقمي / ليكرت / اختيار واحد / متعدد / نعم-لا / نصي).</li>
+        <li>نحسب الإحصائيات الكمية الكاملة (متوسط، وسيط، انحراف، توزيع تكراري، نِسب).</li>
+        <li>ترسل البيانات إلى تبويب "الاستبيانات" لتحليل دراسة حالة متكاملة (كمي + نوعي + تثليث) بالذكاء الاصطناعي.</li>
+      </ol>
+    </div>
+
+    <!-- Step-by-step guide for linking a Kobo project to this platform -->
+    <div class="mt-4 p-4 bg-gradient-to-l from-blue-50 to-indigo-50 border-2 border-blue-200 rounded-xl">
+      <div class="flex items-center gap-2 mb-3">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-indigo-700 text-white flex items-center justify-center shrink-0"><i class="fas fa-link"></i></div>
+        <h4 class="font-black text-[#002060] text-sm">خطوات ربط مشروع KoboToolbox بهذا الموقع</h4>
+      </div>
+      <ol class="space-y-2 text-xs text-slate-700 list-decimal pr-5">
+        <li>سجّل دخول إلى حسابك على <a href="https://kf.kobotoolbox.org" target="_blank" class="text-blue-700 font-bold underline">kf.kobotoolbox.org</a> وانسخ الـ API Token من <a href="https://kf.kobotoolbox.org/token/?format=json" target="_blank" class="text-blue-700 font-bold underline">هذا الرابط</a> بعد تسجيل الدخول.</li>
+        <li>افتح المشروع الذي تجمع عبره الاستبيانات، وانسخ <strong>Asset UID</strong> من رابط المتصفح (الجزء بعد <code>/forms/</code>).</li>
+        <li>الصق التوكن و UID أعلاه، ثم اضغط <strong>"جلب النموذج والردود"</strong> — سيجلب الموقع كل الردود المُجمَّعة حتى اللحظة.</li>
+        <li>سيقوم الموقع تلقائياً بـ: تصنيف نوع كل سؤال + حساب إحصائيات (متوسط/وسيط/انحراف/تكرار) + رسوم بيانية تفاعلية.</li>
+        <li>لتقرير معمّق: اضغط <strong>"تحليل دراسة حالة مباشرة"</strong> — يُنشئ الذكاء الاصطناعي تقرير بحث نوعي وكمي كامل بلغتك.</li>
+        <li>لتصدير البيانات الخام: استخدم أزرار <strong>CSV</strong> أو <strong>JSON</strong> لاستخدامها في SPSS / Excel / Python.</li>
+      </ol>
+      <div class="mt-3 p-2 bg-white/70 rounded-lg text-[11px] text-slate-600">
+        <i class="fas fa-shield-alt ml-1 text-emerald-600"></i>
+        <strong>الخصوصية:</strong> توكن Kobo يُحفَظ محلياً في متصفحك فقط ولا يُرسل إلى أي خادم آخر غير خوادم KoboToolbox الرسمية.
+      </div>
+    </div>
+  </div>
+
+  <!-- Kobo Result -->
+  <div id="kobo-result" class="hidden space-y-6">
+    <div class="bg-white rounded-2xl shadow-lg border border-slate-200 p-5">
+      <div class="flex items-center justify-between flex-wrap gap-3 mb-4 pb-3 border-b">
+        <div>
+          <h3 id="kobo-form-name" class="font-black text-[#002060] text-lg">—</h3>
+          <p id="kobo-form-meta" class="text-xs text-slate-500 mt-1"></p>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <button id="btn-kobo-to-survey" class="px-4 py-2 bg-gradient-to-l from-[#002060] to-[#c00020] text-white rounded-lg text-sm font-bold shadow">
+            <i class="fas fa-arrow-left ml-1"></i>إرسال إلى تبويب الاستبيانات للتحليل العميق
+          </button>
+          <button id="btn-kobo-deep-analyze" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-bold shadow">
+            <i class="fas fa-brain ml-1"></i>تحليل دراسة حالة مباشرة
+          </button>
+          <button id="btn-kobo-csv" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-bold">
+            <i class="fas fa-file-csv ml-1"></i>تصدير CSV
+          </button>
+          <button id="btn-kobo-json" class="px-4 py-2 bg-slate-100 hover:bg-slate-200 rounded-lg text-sm font-bold">
+            <i class="fas fa-file-code ml-1"></i>JSON
+          </button>
+        </div>
+      </div>
+      <div id="kobo-summary-cards" class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4"></div>
+      <div id="kobo-quant-cards" class="grid md:grid-cols-2 gap-4"></div>
+    </div>
+    <div id="kobo-case-report-wrap" class="hidden bg-white rounded-2xl shadow-lg border border-slate-200 p-5">
+      <h3 class="font-black text-[#002060] text-lg mb-3 pb-3 border-b"><i class="fas fa-brain ml-1 text-[#c00020]"></i>تقرير دراسة الحالة من بيانات Kobo</h3>
+      <div id="kobo-case-report" class="prose prose-slate max-w-none"></div>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
+
+<section id="developers" class="max-w-7xl mx-auto px-4 py-12">
+  <div class="text-center mb-8">
+    <span class="inline-block px-3 py-1 bg-amber-100 text-amber-800 text-xs font-bold rounded-full mb-3">
+      <i class="fas fa-users ml-1"></i>فريق العمل
+    </span>
+    <h2 class="text-2xl md:text-3xl font-black text-[#002060]">المطورون والمُساهمون</h2>
+    <p class="text-sm text-slate-600 mt-2 max-w-2xl mx-auto">
+      المنصة من بناء وتطوير الطلاب والباحثين في كلية الاقتصاد بجامعة غازي عنتاب، بدعم مستمر من المساهمين والمشرفين.
+    </p>
+  </div>
+
+  <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+    <!-- Main Developer Card -->
+    <div class="relative bg-white rounded-2xl shadow-xl border border-slate-200 p-6 overflow-hidden group hover:shadow-2xl transition-all">
+      <div class="absolute top-0 left-0 right-0 h-20 bg-gradient-to-bl from-[#002060] via-[#1a3a8a] to-[#c00020]"></div>
+      <div class="relative flex flex-col items-center pt-6">
+        <div class="relative">
+          <div class="absolute -inset-1 bg-gradient-to-tr from-[#c00020] via-amber-400 to-[#002060] rounded-full blur opacity-60 group-hover:opacity-100 transition animate-pulse"></div>
+          <div class="relative w-32 h-32 md:w-36 md:h-36 rounded-full border-4 border-white shadow-xl bg-white overflow-hidden">
+            <img id="dev-avatar" src="/static/images/omar-tarad.jpg" alt="عمر طراد - مطوّر المنصة" class="w-full h-full object-cover" draggable="false" oncontextmenu="return false;"/>
+          </div>
+          <!-- Locked badge (no upload allowed) -->
+          <div title="الصورة مثبّتة" class="absolute bottom-0 left-0 w-9 h-9 bg-[#002060] text-white rounded-full flex items-center justify-center shadow-lg border-2 border-white">
+            <i class="fas fa-lock text-sm"></i>
+          </div>
+        </div>
+        <h3 class="mt-4 font-black text-xl text-[#002060]" data-locked="true">عمر طراد</h3>
+        <p class="text-xs font-bold text-[#c00020] mt-1">مطوّر المنصة الرئيسي</p>
+        <p class="text-xs text-slate-500 mt-1">طالب — كلية الاقتصاد، جامعة غازي عنتاب</p>
+        <div class="mt-4 flex gap-2 flex-wrap justify-center">
+          <span class="px-3 py-1 bg-blue-50 text-blue-700 text-[11px] font-bold rounded-full border border-blue-200">Full-Stack</span>
+          <span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-bold rounded-full border border-emerald-200">AI Integration</span>
+          <span class="px-3 py-1 bg-amber-50 text-amber-700 text-[11px] font-bold rounded-full border border-amber-200">Data Science</span>
+        </div>
+        <p class="mt-4 text-sm text-slate-700 text-center leading-relaxed">
+          مسؤول عن تصميم المنصة، بناء واجهة الذكاء الاصطناعي، محرّك التحليل الإحصائي، وتكامل KoboToolbox. يؤمن بأن الأدوات البحثية الحديثة يجب أن تكون متاحة بلغة الطالب العربي.
+        </p>
+      </div>
+    </div>
+
+    <!-- Supporters Card -->
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 p-6 hover:shadow-2xl transition-all">
+      <div class="flex items-center gap-3 mb-4 pb-3 border-b">
+        <div class="w-12 h-12 bg-gradient-to-bl from-amber-400 to-amber-600 rounded-xl flex items-center justify-center text-white text-xl">
+          <i class="fas fa-hands-helping"></i>
+        </div>
+        <div>
+          <h3 class="font-black text-[#002060]">المساهمون والدعم</h3>
+          <p class="text-xs text-slate-500">شكر خاص لكل من ساهم في هذا المشروع</p>
+        </div>
+      </div>
+      <div class="space-y-3">
+        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-amber-50 hover:border-amber-200 transition">
+          <div class="w-10 h-10 bg-gradient-to-br from-amber-300 to-amber-500 rounded-full flex items-center justify-center text-white shrink-0"><i class="fas fa-home"></i></div>
+          <div>
+            <p class="font-black text-[#002060]">غرفة الختايرية</p>
+            <p class="text-xs text-slate-600 leading-relaxed">مجتمع الطلاب الذي احتضن فكرة المنصة منذ بدايتها، وقدّم الملاحظات والاقتراحات التطويرية.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-blue-50 hover:border-blue-200 transition">
+          <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full flex items-center justify-center text-white shrink-0"><i class="fas fa-university"></i></div>
+          <div>
+            <p class="font-black text-[#002060]">كلية الاقتصاد — جامعة غازي عنتاب</p>
+            <p class="text-xs text-slate-600 leading-relaxed">البيئة الأكاديمية التي ألهمت تطوير أدوات بحثية حديثة مخصصة لاحتياجات الطالب العربي.</p>
+          </div>
+        </div>
+        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-emerald-50 hover:border-emerald-200 transition">
+          <div class="w-10 h-10 bg-gradient-to-br from-emerald-400 to-emerald-600 rounded-full flex items-center justify-center text-white shrink-0"><i class="fas fa-flask"></i></div>
+          <div>
+            <p class="font-black text-[#002060]">مجتمع البحث العلمي الحر</p>
+            <p class="text-xs text-slate-600 leading-relaxed">شكر لـ KoboToolbox, World Bank Open Data, IMF, Karam Shaar Advisory على إتاحة بياناتهم للجمهور.</p>
+          </div>
+        </div>
+        <!-- NEW SUPPORTER: Economics Dept. - Al-Bab - Class of 2023 -->
+        <div class="flex items-start gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 hover:bg-indigo-50 hover:border-indigo-200 transition">
+          <div class="w-10 h-10 bg-gradient-to-br from-indigo-400 to-[#002060] rounded-full flex items-center justify-center text-white shrink-0"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <p class="font-black text-[#002060]">طلاب قسم الاقتصاد — الباب — دفعة 2023</p>
+            <p class="text-xs text-slate-600 leading-relaxed">دفعة متميزة من طلاب قسم الاقتصاد بفرع الباب، جامعة غازي عنتاب، ساهموا بالاختبار الميداني للمنصة وتقديم ملاحظات البحث العلمي والاستبيانات خلال المسيرة الأكاديمية.</p>
+          </div>
+        </div>
+      </div>
+      <div class="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 text-center italic">
+        <i class="fas fa-quote-right text-amber-500 ml-1"></i>
+        "لا يقدر الباحث على إنتاج معرفة بلا مجتمع يدعمه."
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer class="mt-8 bg-gradient-to-bl from-[#002060] via-[#1a3a8a] to-[#c00020] text-white">
+  <div class="max-w-7xl mx-auto px-4 py-8">
+    <div class="grid md:grid-cols-2 gap-6 items-start">
+      <div class="flex items-start gap-3">
+        <div class="w-16 h-16 rounded-full bg-white/95 p-1 shadow-lg flex items-center justify-center shrink-0">
+          <img src="/static/images/gaziantep-logo.png" alt="logo" class="w-full h-full object-contain rounded-full"/>
+        </div>
+        <div>
+          <h4 class="font-black text-lg">طلاب كلية الاقتصاد</h4>
+          <p class="text-sm text-white/80 mt-1">جامعة غازي عنتاب — منصة بحث علمي متكاملة لدعم الباحثين والطلاب بالذكاء الاصطناعي.</p>
+        </div>
+      </div>
+      <div>
+        <h5 class="font-black mb-3"><i class="fas fa-list-check ml-1 text-amber-300"></i>أقسام المنصة</h5>
+        <ul class="grid grid-cols-2 gap-1 text-sm text-white/85">
+          <li><i class="fas fa-check-circle text-amber-300 ml-1"></i>بحث أكاديمي ≥15 صفحة</li>
+          <li><i class="fas fa-check-circle text-amber-300 ml-1"></i>جمع وتحليل سلاسل زمنية</li>
+          <li><i class="fas fa-check-circle text-amber-300 ml-1"></i>اختبارات إحصائية متقدمة</li>
+          <li><i class="fas fa-check-circle text-amber-300 ml-1"></i>تحليل استبيانات ومقابلات</li>
+          <li><i class="fas fa-check-circle text-amber-300 ml-1"></i>تكامل KoboToolbox</li>
+          <li><i class="fas fa-check-circle text-amber-300 ml-1"></i>رسوم بيانية تفاعلية</li>
+        </ul>
+      </div>
+    </div>
+    <div class="mt-6 pt-4 border-t border-white/15 text-center text-xs text-white/70">© 2026 منصة طلاب كلية الاقتصاد - جامعة غازي عنتاب. جميع الحقوق محفوظة.</div>
+  </div>
+</footer>
+
+
+<div id="apikey-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-xl p-6 relative max-h-[92vh] overflow-y-auto">
+    <button id="close-apikey-modal" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i class="fas fa-times"></i></button>
+    <div class="text-center mb-5">
+      <div class="w-16 h-16 mx-auto mb-2 bg-gradient-to-bl from-amber-400 to-amber-600 rounded-full flex items-center justify-center text-white text-2xl shadow-lg"><i class="fas fa-key"></i></div>
+      <h3 class="font-black text-[#002060] text-xl">إعداد مفتاح الذكاء الاصطناعي</h3>
+      <p class="text-xs text-slate-500 mt-1">اختر موفّراً (نوصي بـ Groq المجاني) ثم أدخل مفتاحك الخاص</p>
+    </div>
+    <div class="space-y-4">
+      <div id="apikey-current-status"></div>
+      <div>
+        <label class="form-label"><i class="fas fa-layer-group ml-1 text-amber-600"></i>اختر موفّر الذكاء الاصطناعي</label>
+        <div id="apikey-provider-list" class="flex flex-wrap gap-2"></div>
+        <p id="apikey-provider-desc" class="text-xs text-slate-500 mt-2"></p>
+      </div>
+      <div>
+        <label class="form-label"><i class="fas fa-key ml-1 text-amber-600"></i>مفتاح API</label>
+        <input id="apikey-input" type="password" class="form-input font-mono" placeholder="sk-..."/>
+        <p class="text-xs text-slate-400 mt-1"><i class="fas fa-shield-alt ml-1"></i>يُحفظ مفتاحك في متصفحك فقط (localStorage) ولا يُخزَّن على أي خادم.</p>
+        <a id="apikey-signup-link" href="#" target="_blank" rel="noopener" class="hidden inline-flex items-center mt-2 text-xs font-bold text-blue-700 hover:underline"></a>
+      </div>
+      <details class="bg-slate-50 rounded-lg border border-slate-200">
+        <summary class="cursor-pointer px-3 py-2 text-sm font-bold text-slate-700"><i class="fas fa-sliders-h ml-1"></i>إعدادات متقدمة (Base URL + Model)</summary>
+        <div class="p-3 space-y-3 border-t border-slate-200">
+          <div><label class="form-label text-xs"><i class="fas fa-globe ml-1"></i> Base URL</label><input id="apikey-base-input" type="text" class="form-input font-mono text-xs" placeholder="https://api.openai.com/v1"/></div>
+          <div>
+            <label class="form-label text-xs"><i class="fas fa-robot ml-1"></i> اسم النموذج (Model)</label>
+            <input id="apikey-model-input" type="text" list="apikey-model-suggestions" class="form-input font-mono text-xs" placeholder="gpt-4o-mini"/>
+            <datalist id="apikey-model-suggestions">
+              <!-- ===== Groq — Production (مُوصى بها) ===== -->
+              <option value="llama-3.3-70b-versatile">Groq Production — Llama 3.3 70B (أقوى افتراضي)</option>
+              <option value="llama-3.1-8b-instant">Groq Production — Llama 3.1 8B (الأسرع والأخف)</option>
+              <option value="openai/gpt-oss-120b">Groq Production — GPT-OSS 120B (جودة عالية)</option>
+              <option value="openai/gpt-oss-20b">Groq Production — GPT-OSS 20B (سريع جداً)</option>
+              <!-- ===== Groq — Preview ===== -->
+              <option value="meta-llama/llama-4-scout-17b-16e-instruct">Groq Preview — Llama 4 Scout 17B (MoE حديث)</option>
+              <option value="qwen/qwen3-32b">Groq Preview — Qwen3 32B (ممتاز للعربية)</option>
+              <!-- ===== Groq — Systems ===== -->
+              <option value="groq/compound">Groq System — Compound (نظام أدوات)</option>
+              <option value="groq/compound-mini">Groq System — Compound Mini</option>
+              <!-- ===== OpenAI ===== -->
+              <option value="gpt-4o-mini">OpenAI — gpt-4o-mini</option>
+              <option value="gpt-4o">OpenAI — gpt-4o</option>
+              <!-- ===== OpenRouter ===== -->
+              <option value="meta-llama/llama-3.3-70b-instruct:free">OpenRouter — Llama 3.3 70B (مجاني)</option>
+              <option value="google/gemini-flash-1.5:free">OpenRouter — Gemini Flash (مجاني)</option>
+              <!-- ===== DeepSeek ===== -->
+              <option value="deepseek-chat">DeepSeek — chat</option>
+              <option value="deepseek-reasoner">DeepSeek — reasoner</option>
+            </datalist>
+            <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+              <i class="fas fa-lightbulb ml-1 text-amber-500"></i>
+              إذا ظهرت رسالة <strong>Rate limit reached</strong> أو <strong>decommissioned</strong> على Groq، سيُبدّل الموقع تلقائياً إلى نموذج مدعوم (مثل <code>llama-3.1-8b-instant</code> أو <code>openai/gpt-oss-20b</code>) — فقط أعد الضغط على زر العملية.
+            </p>
+          </div>
+        </div>
+      </details>
+      <div class="grid grid-cols-3 gap-2">
+        <button id="btn-save-apikey" class="py-2.5 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-bold rounded-lg shadow hover:shadow-lg text-sm"><i class="fas fa-save ml-1"></i> حفظ</button>
+        <button id="btn-test-apikey" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-sm"><i class="fas fa-vial ml-1"></i> اختبار</button>
+        <button id="btn-clear-apikey" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-sm"><i class="fas fa-trash ml-1"></i> حذف</button>
+      </div>
+      <div id="apikey-test-result"></div>
+      <div class="p-3 bg-blue-50 border border-blue-200 rounded-xl text-xs text-blue-900 leading-relaxed">
+        <strong><i class="fas fa-info-circle ml-1"></i>كيف تحصل على مفتاح مجاني من Groq؟</strong>
+        <div class="mt-2 space-y-1">
+          <div class="step-item"><div class="step-num">1</div><div>ادخل إلى <strong>console.groq.com/keys</strong></div></div>
+          <div class="step-item"><div class="step-num">2</div><div>سجّل دخول بجوجل/جيت‌هاب (مجاناً تماماً)</div></div>
+          <div class="step-item"><div class="step-num">3</div><div>اضغط "Create API Key" وانسخ المفتاح <code>gsk_…</code></div></div>
+          <div class="step-item"><div class="step-num">4</div><div>الصقه في الحقل أعلاه واضغط "حفظ" ثم "اختبار"</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="account-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+  <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6 relative">
+    <button id="close-account-modal" class="absolute top-3 left-3 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center"><i class="fas fa-times"></i></button>
+    <div class="text-center mb-5">
+      <img src="/static/images/gaziantep-logo.png" class="h-16 mx-auto mb-2" alt="logo"/>
+      <h3 class="font-black text-[#002060] text-xl">الحساب الشخصي</h3>
+      <p class="text-xs text-slate-500" id="account-modal-subtitle">أنشئ حساباً واستفد من التجربة المجانية</p>
+    </div>
+    <div id="account-form-wrap">
+      <div class="space-y-3">
+        <input id="acc-name" type="text" class="form-input" placeholder="الاسم الكامل"/>
+        <input id="acc-email" type="email" class="form-input" placeholder="البريد الإلكتروني (أو أي معرف)"/>
+        <input id="acc-univ-id" type="text" class="form-input" placeholder="الرقم الجامعي"/>
+        <button id="btn-create-account" class="w-full py-3 bg-gradient-to-l from-[#002060] to-[#c00020] text-white font-black rounded-xl shadow hover:shadow-lg transition-all"><i class="fas fa-user-plus ml-1"></i>إنشاء حساب (تجربة مجانية)</button>
+      </div>
+      <div class="mt-4 p-3 bg-amber-50 border border-amber-200 rounded-lg text-xs text-amber-900 leading-relaxed">
+        <i class="fas fa-info-circle ml-1"></i>التجربة المجانية تمنحك <strong>10 عمليات</strong> (بحث + جمع بيانات + تحليل + اختبارات + استبيانات). عند انتهائها يمكنك إنشاء حساب جديد مباشرة من الموقع.
+      </div>
+    </div>
+    <div id="account-info-wrap" class="hidden space-y-3">
+      <div class="p-4 bg-emerald-50 border border-emerald-200 rounded-xl">
+        <p class="text-sm text-emerald-900"><i class="fas fa-check-circle ml-1"></i>أهلاً <strong id="acc-display-name"></strong></p>
+        <p class="text-xs text-emerald-700 mt-1">الرقم الجامعي: <span id="acc-display-id"></span></p>
+        <p class="text-xs text-emerald-700">العمليات المتبقية في التجربة: <strong id="acc-display-remaining"></strong></p>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-new-account" class="py-2 bg-gradient-to-l from-[#002060] to-[#c00020] text-white text-sm font-bold rounded-lg"><i class="fas fa-refresh ml-1"></i>حساب جديد</button>
+        <button id="btn-logout" class="py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold rounded-lg"><i class="fas fa-sign-out-alt ml-1"></i>تسجيل الخروج</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="loading-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm">
+  <div class="bg-white rounded-2xl p-8 max-w-sm text-center shadow-2xl">
+    <div class="loader mx-auto mb-4"></div>
+    <h4 class="font-black text-[#002060]" id="loading-title">جاري المعالجة...</h4>
+    <p class="text-sm text-slate-500 mt-1" id="loading-subtitle">الذكاء الاصطناعي يعمل على طلبك</p>
+  </div>
+</div>
+
+<div id="toast-container" class="fixed top-20 left-4 z-50 space-y-2"></div>
+
+<script src="/static/js/cap3d.js"></script>
+<script src="/static/js/account.js"></script>
+<script src="/static/js/apikey.js"></script>
+<script src="/static/js/app.js"></script>
+<script src="/static/js/advanced.js"></script>
+<script src="/static/js/survey.js"></script>
+<script src="/static/js/kobo.js"></script>
+<script src="https://www.genspark.ai/sandbox_inspect.js"></script>
+<script src="https://www.genspark.ai/sandbox_inspect.js"></script>
+</body>
+</html>
